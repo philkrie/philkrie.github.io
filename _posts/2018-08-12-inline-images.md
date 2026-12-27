@@ -70,7 +70,7 @@ What these charts also show is that there is always a cost to extra HTTP request
 At the same time, the inline images HTML get parsed and displayed sequentially, with the smaller images showing up before the large image. With inline or external CSS, everything appears at once since CSS is render blocking and won't display anything until all the styles are parsed.
 
 I should probably run more tests with a large number of smaller images. From these I think a few things are obvious:
-<br>
+
 *   If you are going to use large images, this makes no sense. Progressive loading works better, so just download the image.
 *   You can and maybe should use inlining for small images! You remove HTTP requests.
 *   If you have duplicate images, place the images in your CSS so that you can efficiently display them multiple times without increasing page weight.

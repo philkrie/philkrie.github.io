@@ -25,36 +25,36 @@ To say that Chrome Extensions give you incredible power over the browsing experi
   <figcaption>A Chrome Extension realizing that it can do whatever it wants</figcaption>
 </figure>
 
-Here is a list of the things a Chrome Extension can do
+Here is a list of the things a Chrome Extension can do:
 
 ### Input
 
-Direct user input
-Remote server calls
-Reading the DOM
-Intercepting requests
-Chrome DevTools
-Browser storage
+* Direct user input
+* Remote server calls
+* Reading the DOM
+* Intercepting requests
+* Chrome DevTools
+* Browser storage
 
 ### Output
 
-Anything in G Suite (Apps Script)
-New tab
-Modification of existing web page
-Download a file
+* Anything in G Suite (Apps Script)
+* New tab
+* Modification of existing web page
+* Download a file
 
 ### Invocation
 
-Page load/background
-User Interaction
-External request (notifications)
+* Page load/background
+* User interaction
+* External request (notifications)
 
 ### Actions/Execution
 
-Manipulate the DOM/web page
-Communicate w/ External Services
-Perform calculations
-Store/read data
+* Manipulate the DOM/web page
+* Communicate w/ external services
+* Perform calculations
+* Store/read data
 
 and more...
 
@@ -67,7 +67,7 @@ Chrome Extensions are a great way to solve a problem. That does not mean that th
   <figcaption>A Chrome extension realizing that it only speeds up HTML5 videos and will never visit France</figcaption>
 </figure>
 
-##### If you can't focus your use case, then that can be a good sign that you should utilize something else.
+> If you can't focus your use case, then that can be a good sign that you should utilize something else.
 
 Along with a single purpose, I cannot stress enough that ease of use is a critical factor, and absolutely must be a part of the design process. Chrome Extensions should either run in the background and enhance the user experience during their user flow, or they should be invoked with a single click. Forms or anything that requires more text than would be required for a search are going to guarantee that your extension doesn't get used. If you can't get it done in a click, then maybe a web app or form is a better fit anyways. There's no reason to use Chrome Extensions where something else would accomplish the same task.
 
@@ -120,11 +120,9 @@ There are two main script types.
   <figcaption>Your extension's logic is generally run through background and content scripts</figcaption>
 </figure>
 
-**Background Page/Script:**
-These run in the background and are never viewed in a tab. Serves as the extension event listener. It waits for the specified event (tab open, page navigation, extension click) and then executes its logic. Has highest level access to Chrome APIs. Instead of using a single script, you can use an html page to load a variety of scripts and set the page as a background page.
+**Background Page/Script:** These run in the background and are never viewed in a tab. Serves as the extension event listener. It waits for the specified event (tab open, page navigation, extension click) and then executes its logic. Has highest level access to Chrome APIs. Instead of using a single script, you can use an html page to load a variety of scripts and set the page as a background page.
 
-**Content Scripts:**
-If you read or write from the web page, then you'll need a content script. These scripts can read and modify the DOM, but as such are limited to their access to Chrome APIs and execute in an isolated runtime environment.
+**Content Scripts:** If you read or write from the web page, then you'll need a content script. These scripts can read and modify the DOM, but as such are limited to their access to Chrome APIs and execute in an isolated runtime environment.
 
 <figure>
   <img src="/assets/posts/chrome-extensions/popup.png" width="676" height="616" loading="lazy" alt="Popup UI elements diagram">
@@ -133,11 +131,9 @@ If you read or write from the web page, then you'll need a content script. These
 
 Any UI Elements Are Composed of HTML, CSS, and JS.
 
-**Popup Page/Script:**
-You can use HTML, CSS, and JS to create a popup that appears on a click or another condition
+**Popup Page/Script:** You can use HTML, CSS, and JS to create a popup that appears on a click or another condition.
 
-**Options Page:**
-When you right click on a Chrome extension, you can visit an "Options" page that can overlay the default options page or act as its own entirely
+**Options Page:** When you right click on a Chrome extension, you can visit an "Options" page that can overlay the default options page or act as its own entirely.
 
 <figure>
   <img src="/assets/posts/chrome-extensions/messages.png" width="660" height="607" loading="lazy" alt="Messages being passed between scripts">
@@ -148,14 +144,15 @@ Extension scripts don't share the same namespace with each other (or with page s
 
 Communication is performed by passing messages between scripts using the runtime API. You can also use the storage API to write data to the browser
 
-**Useful Chrome APIs:**
+### Useful Chrome APIs
+
 * **storage**: Use the chrome.storage API to store, retrieve, and track changes to user data.
 * **webRequest**: Use the chrome.webRequest API to observe and analyze traffic and to intercept, block, or modify requests in-flight.
 * **runtime**: Use this API to retrieve the background page, return details about the manifest, and listen for and respond to events in the app or extension life cycle.
 
-**Debugging Tips**
-Developing Chrome Extensions is a little bit tricky:
-Activating the extension may require manual input, so testing can be a drag.
+### Debugging Tips
+
+Developing Chrome Extensions is a little bit tricky: activating the extension may require manual input, so testing can be a drag.
 
 Extensions that are loaded from a local directory have to be reloaded by Chrome separately from the page load. You can do this in the chrome://extensions tab, or you can install [Dev Extensions Reloaded](https://chrome.google.com/webstore/detail/dev-extensions-reload/bbanndmhbmgajamonlgnjnfdbifbnbdj?hl=en), which allows you to press alt + Z (or option + Z) to automatically reload all local Chrome Extensions.
 
