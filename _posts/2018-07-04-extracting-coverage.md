@@ -5,9 +5,10 @@ excerpt: The Chrome Coverage tool shows your untouched code, but you want to dow
 keywords: Chrome, chromium, puppeteer, performance, code, coverage, minification, unused, CSS, JS, HTML
 ---
 
-<amp-img width="290" height="422" layout="fixed" src="/assets/posts/extracting-coverage/puppeteer.png"></amp-img>
-<br/>
-<caption>*Become a puppet master, only significantly less creepy*</caption>
+<figure>
+  <img src="/assets/posts/extracting-coverage/puppeteer.png" width="290" height="422" alt="Puppeteer logo">
+  <figcaption>Become a puppet master, only significantly less creepy</figcaption>
+</figure>
 
 #### TL;DR: Use the Puppeteer node module to extract the CSS and JS that you are actually using on the initial load of the site
 
@@ -15,8 +16,10 @@ The Chrome browser comes with a number of powerful developer options, accessible
 
 Hidden away in the bottom drawer is a great tool for determining the amount of extraneous code on your website. The **coverage** tool (hidden by default, so click the 3 dot menu) shows you how much each file is actually used. Take a look at your site. I bet you your CSS file is >90% unused on first load, isn't it? Well if it is, then you're in the same boat as the vast majority of sites on the web.
 
-<amp-img width="938" height="562" layout="responsive" src="/assets/posts/extracting-coverage/coverage.png"></amp-img>
-<caption>*The location of the coverage tool*</caption>
+<figure>
+  <img src="/assets/posts/extracting-coverage/coverage.png" width="938" height="562" loading="lazy" alt="The location of the Chrome DevTools coverage tool">
+  <figcaption>The location of the coverage tool</figcaption>
+</figure>
 
 In an ideal world, we use only what we need. Every single bit of information brought over the wire has a place and purpose for creating the user experience. This is obviously impossible for a variety of reasons, mostly having to do with the exorbitant development time it would take to make sure each release introduces not a **single** line of redundant code. It feels like CSS and JS in particular just build up until several months later you have a file that is too large and complicated to bother reusing old styles or functions. So you add more code, and on and on.
 
@@ -46,7 +49,7 @@ const puppeteer = require('puppeteer');
 
     await page.goto('https://www.google.com');
   
-    //Retrive the coverage objects
+    //Retrieve the coverage objects
     const [jsCoverage, cssCoverage] = await Promise.all([
         page.coverage.stopJSCoverage(),
         page.coverage.stopCSSCoverage(),
@@ -56,7 +59,7 @@ const puppeteer = require('puppeteer');
 })();
 ```
 
-You can also tell puppeteer to load the page in an emulated mobile browser. In fact, I encourage you to explore all of the possiblities of the puppeteer module, you can do quite a bit.
+You can also tell puppeteer to load the page in an emulated mobile browser. In fact, I encourage you to explore all of the possibilities of the puppeteer module, you can do quite a bit.
 
 ```javascript
 const puppeteer = require('puppeteer');

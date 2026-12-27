@@ -1,41 +1,27 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://www.philkrie.me/</loc>
-  <lastmod>2018-05-21T01:09:55+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://www.philkrie.me/about/</loc>
-  <lastmod>2018-05-21T01:09:55+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.philkrie.me/2018/05/20/deferring-carousels.html</loc>
-  <lastmod>2018-05-21T01:09:55+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.philkrie.me/2018/07/04/extracting-coverage.html</loc>
-  <lastmod>2018-07-05T01:09:55+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.philkrie.me/2018/07/29/amp-list.html</loc>
-  <lastmod>2018-07-29T01:09:55+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.philkrie.me/2018/08/12/inline-images.html</loc>
-  <lastmod>2018-08-12T01:09:55+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ site.url }}{{ site.baseurl }}/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <priority>1.00</priority>
+  </url>
+  {% for page in site.pages %}
+    {% if page.title %}
+  <url>
+    <loc>{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <priority>0.80</priority>
+  </url>
+    {% endif %}
+  {% endfor %}
+  {% for post in site.posts %}
+  <url>
+    <loc>{{ post.url | prepend: site.baseurl | prepend: site.url }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <priority>0.80</priority>
+  </url>
+  {% endfor %}
 </urlset>

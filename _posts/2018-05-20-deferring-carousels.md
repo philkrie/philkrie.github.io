@@ -5,8 +5,10 @@ excerpt: Deferring images in auto-scrolling carousels defers only your hopes and
 keywords: carousels, deferring, images, lazy-loading, UX design, UX, mobile, performance
 ---
 
-<amp-img width="1024" height="768" layout="responsive" src="/assets/posts/deferred-carousels/playground-carousel.jpg"></amp-img>
-<caption>*I have fond memories of this kind of carousel. Others, not so much*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/playground-carousel.jpg" width="1024" height="768" alt="Playground carousel">
+  <figcaption>I have fond memories of this kind of carousel. Others, not so much</figcaption>
+</figure>
 
 #### TL;DR: Things are only lazy loaded if the user initiates the load. If the image is going to get loaded eventually, regardless of user input, then you haven't deferred it. You've simply increased your page load.
 
@@ -24,26 +26,36 @@ Something that I do notice on many sites that I review are lazy loaded images in
 
 However, sometimes these deferred images are present on auto-scrolling carousels. Applying said "optimization" in this case can be a grave mistake: it only increases your page load and time to visual completeness, as measured by tools such as [WebPagetest](http://webpagetest.org/) and [Lighthouse](https://developers.google.com/web/tools/lighthouse/).
 
-[But you don't have to take my word for it](https://i0.wp.com/badbooksgoodtimes.com/wp-content/uploads/2017/02/but-you-dont-have-to-take-my-word-for-it.gif). Here are four sample carousels that I whipped up that go through four scenarios: [manual carousel](https://www.philkrie.me/experiments/carousels/carousel.html), [auto-scrolling carousel](https://www.philkrie.me/experiments/carousels/auto-carousel.html), [manual carousel with lazy loading](https://www.philkrie.me/experiments/carousels/carousel-lazy.html), and [auto-scrolling carousel with lazy loading](https://www.philkrie.me/experiments/carousels/auto-carousel-lazy.html). The auto-scrolling carousels change images every 3 seconds.
+[But you don't have to take my word for it](https://i0.wp.com/badbooksgoodtimes.com/wp-content/uploads/2017/02/but-you-dont-have-to-take-my-word-for-it.gif). Here are four sample carousels that I whipped up that go through four scenarios: [manual carousel](/experiments/carousels/carousel.html), [auto-scrolling carousel](/experiments/carousels/auto-carousel.html), [manual carousel with lazy loading](/experiments/carousels/carousel-lazy.html), and [auto-scrolling carousel with lazy loading](/experiments/carousels/auto-carousel-lazy.html). The auto-scrolling carousels change images every 3 seconds.
 
 Each of these sites were tested on WebPagetest on a slow 3G connection (400 Kbps/400ms RTT). The waterfalls are shown below.
 
-<amp-img width="938" height="562" layout="responsive" src="/assets/posts/deferred-carousels/manual-waterfall.png"></amp-img>
-<caption>*Manual Carousel*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/manual-waterfall.png" width="938" height="562" loading="lazy" alt="Manual Carousel waterfall">
+  <figcaption>Manual Carousel</figcaption>
+</figure>
 
-<amp-img width="938" height="562" layout="responsive" src="/assets/posts/deferred-carousels/auto-waterfall.png"></amp-img>
-<caption>*Auto-Scrolling Carousel*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/auto-waterfall.png" width="938" height="562" loading="lazy" alt="Auto-Scrolling Carousel waterfall">
+  <figcaption>Auto-Scrolling Carousel</figcaption>
+</figure>
 
-<amp-img width="938" height="562" layout="responsive" src="/assets/posts/deferred-carousels/manual-lazy-waterfall.png"></amp-img>
-<caption>*Manual Lazy-Loading Carousel*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/manual-lazy-waterfall.png" width="938" height="562" loading="lazy" alt="Manual Lazy-Loading Carousel waterfall">
+  <figcaption>Manual Lazy-Loading Carousel</figcaption>
+</figure>
 
-<amp-img width="938" height="562" layout="responsive" src="/assets/posts/deferred-carousels/auto-lazy-waterfall.png"></amp-img>
-<caption>*Auto-Scrolling Lazy-Loading Carousel*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/auto-lazy-waterfall.png" width="938" height="562" loading="lazy" alt="Auto-Scrolling Lazy-Loading Carousel waterfall">
+  <figcaption>Auto-Scrolling Lazy-Loading Carousel</figcaption>
+</figure>
 
 The chart below contains the results.
 
-<amp-img width="600" height="371" layout="responsive" src="/assets/posts/deferred-carousels/chart.png"></amp-img>
-<caption>*A chart comparing carousel load times*</caption>
+<figure>
+  <img src="/assets/posts/deferred-carousels/chart.png" width="600" height="371" loading="lazy" alt="A chart comparing carousel load times">
+  <figcaption>A chart comparing carousel load times</figcaption>
+</figure>
 
 
 As you can see, the results are pretty stark. Document complete time for the lazy loaded carousels is lower than their non-deferred counterparts: this makes sense as the initial load only has to bring in one image, instead of several. However, perhaps unsurprisingly, the auto lazy carousel takes almost 30 seconds to become visually complete according to WebPagetest. Before the page can "settle" and be complete visually, the page changes.
@@ -52,4 +64,4 @@ In light of the upcoming update to Google Search that designates mobile speed as
 
 Here is the bottom line: things are only lazy loaded if the user initiates the load. If the image is going to get loaded eventually, regardless of user input, then you haven't deferred it. You've simply increased the amount of time your page takes to fully load.
 
-Perhaps its obvious to some, but I've seen it enough that hopefully this helps someone.
+Perhaps it's obvious to some, but I've seen it enough that hopefully this helps someone.
