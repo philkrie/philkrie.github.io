@@ -17,8 +17,5 @@ linkedin_username: philkrie
 # Build settings
 markdown: kramdown
 
-kramdown:
-  parse_block_html: true
-
 plugins:
   - jekyll-paginate
