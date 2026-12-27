@@ -7,7 +7,7 @@ keywords: Signed, Exchanges, Web Packaging, zeit, code, now, development, AMP, t
 
 This is a two parter because it started to get really long. This part covers my process of going through the signed exchange set up with a self signed certificate [guide](https://github.com/WICG/webpackage/tree/master/go/signedexchange) and [ZEIT Now](https://zeit.co/now).
 
-Please read [part 1](https://www.philkrie.me/TODO) for my overview of signed exchanges and Zeit Now.
+Please read [part 1](/2019/07/27/signed-exchanges-now-1.html) for my overview of signed exchanges and Zeit Now.
 
 ##### The Process
 
@@ -24,7 +24,7 @@ Here's the high level process:
 
 You can sign up for Zeit [here](https://zeit.co/signup).
 
-Read the [documentation](https://zeit.co/examples/express/) for Express in Now. You can take a look at my code [here](INSERT LINK HERE).
+Read the [documentation](https://zeit.co/examples/express/) for Express in Now.
 
 With Zeit, you configure a project as normal, but with an additional now.json file. This configures the now deployment: you can set routes, static assets, and build rules for your project.
 
@@ -142,6 +142,8 @@ https://signedexchangenow.philkrie.now.sh/philkrie.me.sxg
 
 You should see something like this:
 
-<amp-img width="582" height="605" layout="responsive" src="/assets/posts/signed-exchanges/sxg_screenshot.png"></amp-img>
+<figure>
+  <img src="/assets/posts/signed-exchanges/sxg_screenshot.png" width="582" height="605" loading="lazy" alt="Signed Exchange running in Chrome">
+</figure>
 
 Clearly this is not philkrie.me :) As you can see, the actual content on philkrie.me doesn't matter.

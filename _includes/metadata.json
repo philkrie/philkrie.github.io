@@ -1,7 +1,6 @@
-
 {
-  "@context": "http://schema.org",
-  "@type": "NewsArticle",
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
   "mainEntityOfPage": "{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}",
   "headline": "{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}",
   "datePublished": "{% if page.date %}{{ page.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}",
