@@ -9,7 +9,7 @@ layout: null
     <priority>1.00</priority>
   </url>
   {% for page in site.pages %}
-    {% if page.title %}
+    {% if page.title and page.nav_exclude != true %}
   <url>
     <loc>{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>

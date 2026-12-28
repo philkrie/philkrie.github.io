@@ -4,9 +4,10 @@
   <div class="page-links">
     <a class="page-link" href="{{ site.baseurl }}/">Home</a>
     {% for my_page in site.pages %}
-      {% if my_page.title %}
+      {% if my_page.title and my_page.nav_exclude != true %}
       &bull; <a class="page-link" href="{{ my_page.url | prepend: site.baseurl }}">{{ my_page.title }}</a>
       {% endif %}
     {% endfor %}
+    &bull; <a class="page-link" href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </div>
 </header>
